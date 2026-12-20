@@ -354,9 +354,10 @@ class Confirm(PromptBase[bool]):
     def process_response(self, value: str) -> bool:
         """Convert choices to a bool."""
         value = value.strip().lower()
-        if value not in self.choices:
+        choices = [choice.lower() for choice in self.choices]
+        if value not in choices:
             raise InvalidResponse(self.validate_error_message)
-        return value == self.choices[0]
+        return value == choices[0]
 
 
 if __name__ == "__main__":  # pragma: no cover

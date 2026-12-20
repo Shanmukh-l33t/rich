@@ -438,6 +438,8 @@ class Node:
             bool: True if the node can be rendered within max length, otherwise False.
         """
         total_length = start_length
+        if total_length > max_length:
+            return False
         for token in self.iter_tokens():
             total_length += cell_len(token)
             if total_length > max_length:

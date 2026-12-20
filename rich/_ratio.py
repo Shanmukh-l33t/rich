@@ -131,7 +131,10 @@ def ratio_distribute(
         _minimums = minimums
     for ratio, minimum in zip(ratios, _minimums):
         if total_ratio > 0:
-            distributed = max(minimum, ceil(ratio * total_remaining / total_ratio))
+            distributed = min(
+                total_remaining,
+                max(minimum, ceil(ratio * total_remaining / total_ratio)),
+            )
         else:
             distributed = total_remaining
         append(distributed)

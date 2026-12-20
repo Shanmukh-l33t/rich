@@ -248,8 +248,8 @@ class Style:
         style._set_attributes = 0
         style._attributes = 0
         style._link = None
-        style._meta = dumps(meta)
-        style._link_id = f"{next(_id_generator)}{hash(style._meta)}"
+        style._meta = None if meta is None else dumps(meta)
+        style._link_id = f"{next(_id_generator)}{hash(style._meta)}" if meta else ""
         style._hash = None
         style._null = not (meta)
         return style
@@ -488,8 +488,8 @@ class Style:
         style._set_attributes = self._set_attributes
         style._link = self._link
         style._link_id = f"{next(_id_generator)}" if self._link else ""
-        style._null = False
         style._meta = None
+        style._null = not (style._set_attributes or style._link)
         style._hash = None
         return style
 
@@ -664,7 +664,9 @@ class Style:
         style._link = None
         style._link_id = ""
         style._hash = None
-        style._null = False
+        style._null = not (
+            style._set_attributes or style._color or style._bgcolor or style._link
+        )
         style._meta = None
         return style
 
@@ -686,9 +688,15 @@ class Style:
         style._set_attributes = self._set_attributes
         style._link = link
         style._link_id = f"{next(_id_generator)}" if link else ""
-        style._hash = None
-        style._null = False
         style._meta = self._meta
+        style._hash = None
+        style._null = not (
+            style._set_attributes
+            or style._color
+            or style._bgcolor
+            or style._link
+            or style._meta
+        )
         return style
 
     def render(

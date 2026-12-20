@@ -430,7 +430,7 @@ class Segment(NamedTuple):
         Returns:
             list[list[Segment]]: New list of lines.
         """
-        _height = height or len(lines)
+        _height = len(lines) if height is None else height
 
         blank = (
             [cls(" " * width + "\n", style)] if new_lines else [cls(" " * width, style)]
@@ -439,7 +439,7 @@ class Segment(NamedTuple):
         adjust_line_length = cls.adjust_line_length
         shaped_lines = lines[:_height]
         shaped_lines[:] = [
-            adjust_line_length(line, width, style=style) for line in lines
+            adjust_line_length(line, width, style=style) for line in shaped_lines
         ]
         if len(shaped_lines) < _height:
             shaped_lines.extend([blank] * (_height - len(shaped_lines)))

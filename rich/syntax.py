@@ -846,7 +846,11 @@ def _get_code_index_for_syntax_position(
     lines_count = len(newlines_offsets)
 
     line_number, column_index = position
-    if line_number > lines_count or len(newlines_offsets) < (line_number + 1):
+    if (
+        line_number < 1
+        or line_number > lines_count
+        or len(newlines_offsets) < (line_number + 1)
+    ):
         return None  # `line_number` is out of range
     line_index = line_number - 1
     line_length = newlines_offsets[line_index + 1] - newlines_offsets[line_index] - 1

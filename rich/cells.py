@@ -291,6 +291,8 @@ def split_text(
     Returns:
         Tuple to two split strings.
     """
+    if cell_position <= 0:
+        return "", text
     if _is_single_cell_widths(text):
         return text[:cell_position], text[cell_position:]
     return _split_text(text, cell_position, unicode_version)
