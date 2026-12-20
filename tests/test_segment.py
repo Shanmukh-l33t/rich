@@ -90,6 +90,13 @@ def test_set_shape():
         [Segment("Hello"), Segment("     ")],
         [Segment(" " * 10)],
     ]
+    assert Segment.set_shape(
+        [[Segment("Hello")], [Segment("World")], [Segment("Again")]], 10, 2
+    ) == [
+        [Segment("Hello"), Segment("     ")],
+        [Segment("World"), Segment("     ")],
+    ]
+    assert Segment.set_shape([[Segment("Hello")]], 10, 0) == []
 
 
 def test_simplify():

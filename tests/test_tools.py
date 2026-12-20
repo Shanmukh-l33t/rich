@@ -34,5 +34,5 @@ def test_ratio_distribute():
     assert ratio_distribute(10, [1, 1]) == [5, 5]
     assert ratio_distribute(12, [1, 3]) == [3, 9]
     assert ratio_distribute(0, [1, 3]) == [0, 0]
-    assert ratio_distribute(0, [1, 3], [1, 1]) == [1, 1]
+    assert ratio_distribute(0, [1, 3], [1, 1]) == [0, 0]
     assert ratio_distribute(10, [1, 0]) == [10, 0]

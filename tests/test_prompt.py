@@ -124,3 +124,9 @@ def test_prompt_confirm_markup():
     output = console.file.getvalue()
     print(repr(output))
     assert output == expected
+
+
+def test_prompt_confirm_custom_choices():
+    confirm = Confirm(choices=["Y", "N"], console=Console(file=io.StringIO()))
+    assert confirm.process_response("Y") is True
+    assert confirm.process_response("N") is False

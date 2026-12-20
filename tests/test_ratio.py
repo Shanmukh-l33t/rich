@@ -2,7 +2,7 @@ from typing import NamedTuple
 
 import pytest
 
-from rich._ratio import ratio_reduce, ratio_resolve
+from rich._ratio import ratio_distribute, ratio_reduce, ratio_resolve
 
 
 class Edge(NamedTuple):
@@ -57,3 +57,9 @@ def test_ratio_resolve():
         37,
         37,
     ]
+
+
+def test_ratio_distribute_minimums():
+    assert ratio_distribute(1, [1, 1], [1, 1]) == [1, 0]
+    assert ratio_distribute(10, [1, 1, 1], [5, 5, 5]) == [5, 5, 0]
+    assert ratio_distribute(0, [1, 1], [1, 1]) == [0, 0]

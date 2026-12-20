@@ -207,6 +207,7 @@ def test_without_color():
     assert colorless_style.bold == True
     null_style = Style.null()
     assert null_style.without_color == null_style
+    assert not Style(color="red").without_color
 
 
 def test_meta():
@@ -224,6 +225,9 @@ def test_from_meta():
     style = Style.from_meta({"foo": "bar"})
     assert style.color is None
     assert style.bold is None
+    empty_style = Style.from_meta(None)
+    assert empty_style.meta == {}
+    assert not empty_style
 
 
 def test_on():
@@ -251,6 +255,17 @@ def test_clear_meta_and_links():
     assert clear_style.bgcolor == Color.parse("black")
     assert clear_style.bold
     assert not clear_style.italic
+
+
+def test_clear_meta_and_links_empty():
+    assert not Style(link="https://x").clear_meta_and_links()
+    assert not Style.on(click="app.bell()").clear_meta_and_links()
+
+
+def test_update_link_null():
+    assert not Style.null().update_link(None)
+    assert not Style(link="https://x").update_link(None)
+    assert Style(bold=True).update_link(None) == Style(bold=True)
 
 
 def test_clear_meta_and_links_clears_hash():

@@ -539,6 +539,13 @@ def test_node() -> None:
     assert pretty_repr(node) == "abc: "
 
 
+def test_node_check_length_no_tokens() -> None:
+    node = Node()
+    assert list(node.iter_tokens()) == []
+    assert node.check_length(5, 3) is False
+    assert node.check_length(3, 3) is True
+
+
 def test_indent_lines() -> None:
     console = Console(width=100, color_system=None)
     console.begin_capture()

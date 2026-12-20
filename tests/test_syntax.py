@@ -17,6 +17,7 @@ from rich.syntax import (
     PygmentsSyntaxTheme,
     Syntax,
     _SyntaxHighlightRange,
+    _get_code_index_for_syntax_position,
 )
 
 from .render import render
@@ -451,3 +452,9 @@ if __name__ == "__main__":
     rendered = render(markdown)
     print(rendered)
     print(repr(rendered))
+
+
+def test_get_code_index_for_syntax_position_out_of_range():
+    newlines_offsets = [0, 4, 8]
+    assert _get_code_index_for_syntax_position(newlines_offsets, (0, 0)) is None
+    assert _get_code_index_for_syntax_position(newlines_offsets, (-1, 0)) is None
